@@ -1,0 +1,281 @@
+/* =========================================================
+   Financial Calculator — Professional Dark Theme
+   ========================================================= */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0;
+  height: 100%; width: 100%;
+  overflow: hidden;
+  background: #0d1117;
+  color: #e6edf3;
+  font-family: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+#app {
+  display: grid;
+  grid-template-rows: minmax(120px, 22vh) 1fr;
+  height: 100vh;
+  height: 100dvh;
+  width: 100vw;
+  padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom)) 8px;
+  gap: 8px;
+}
+
+/* ============== DISPLAY ============== */
+.display {
+  background: linear-gradient(180deg, #c8d4b8 0%, #b3c2a0 100%);
+  border-radius: 14px;
+  padding: 10px 16px 8px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #1a1f1a;
+  box-shadow:
+    inset 0 2px 6px rgba(0,0,0,0.3),
+    0 2px 0 rgba(255,255,255,0.04);
+  font-family: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+  position: relative;
+  overflow: hidden;
+}
+
+.display-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  min-height: 14px;
+}
+
+.indicators { display: flex; gap: 8px; }
+.ind {
+  opacity: 0.18;
+  transition: opacity 0.15s;
+  font-size: 10px;
+}
+.ind.active { opacity: 1; color: #1a1f1a; text-shadow: 0 0 1px rgba(0,0,0,0.5); }
+#ind-worksheet { font-size: 10px; opacity: 0.7; }
+
+.mode-label {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  opacity: 0.6;
+}
+
+.worksheet-line {
+  font-size: clamp(11px, 2.2vw, 14px);
+  letter-spacing: 0.5px;
+  height: 16px;
+  text-align: left;
+  font-weight: 600;
+  opacity: 0.78;
+}
+
+.main-display {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  font-family: 'DSEG7-Classic', 'JetBrains Mono', monospace;
+  font-size: clamp(28px, 9vw, 56px);
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-align: right;
+  line-height: 1;
+  padding: 4px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-shadow: 0 0 1px rgba(0,0,0,0.2);
+}
+
+.hint-line {
+  font-size: clamp(9px, 1.8vw, 11px);
+  letter-spacing: 0.6px;
+  text-align: right;
+  opacity: 0.55;
+  font-weight: 500;
+  height: 12px;
+  text-transform: uppercase;
+}
+
+/* ============== KEYPAD ============== */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(9, 1fr);
+  gap: 6px;
+  height: 100%;
+  width: 100%;
+}
+
+.key {
+  position: relative;
+  border: none;
+  border-radius: 10px;
+  background: #2a2f37;
+  color: #f0f4f8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 4px 2px 6px 2px;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow:
+    0 2px 0 #15181d,
+    0 3px 5px rgba(0,0,0,0.45),
+    inset 0 1px 0 rgba(255,255,255,0.06);
+  transition: transform 0.06s ease, box-shadow 0.06s ease, background 0.1s;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.key:active, .key.pressed {
+  transform: translateY(2px);
+  box-shadow:
+    0 0 0 #15181d,
+    0 1px 2px rgba(0,0,0,0.5),
+    inset 0 2px 4px rgba(0,0,0,0.3);
+  background: #1f2329;
+}
+
+.key .primary {
+  font-size: clamp(11px, 2.6vw, 16px);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  line-height: 1;
+}
+
+.key .second {
+  font-size: clamp(8px, 1.5vw, 10px);
+  font-weight: 600;
+  color: #d4af37;
+  letter-spacing: 0.2px;
+  line-height: 1;
+  margin-bottom: 4px;
+  min-height: 10px;
+  text-align: center;
+}
+
+.key sup { font-size: 0.65em; }
+
+/* Key color variants */
+.key-num {
+  background: linear-gradient(180deg, #e8ecf0 0%, #c8ced4 100%);
+  color: #1a1f1a;
+  box-shadow:
+    0 2px 0 #6b6f74,
+    0 3px 5px rgba(0,0,0,0.45),
+    inset 0 1px 0 rgba(255,255,255,0.5);
+}
+.key-num:active, .key-num.pressed {
+  background: linear-gradient(180deg, #c8ced4 0%, #b0b6bc 100%);
+  box-shadow:
+    0 0 0 #6b6f74,
+    inset 0 2px 4px rgba(0,0,0,0.2);
+}
+.key-num .primary { color: #1a1f1a; }
+
+.key-tvm {
+  background: linear-gradient(180deg, #d8dde2 0%, #b8bec4 100%);
+  color: #1a1f1a;
+  box-shadow:
+    0 2px 0 #5b5f64,
+    0 3px 5px rgba(0,0,0,0.45),
+    inset 0 1px 0 rgba(255,255,255,0.4);
+}
+.key-tvm .primary { color: #1a1f1a; font-weight: 800; }
+.key-tvm:active, .key-tvm.pressed {
+  background: linear-gradient(180deg, #b8bec4 0%, #a0a6ac 100%);
+  box-shadow: 0 0 0 #5b5f64, inset 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.key-2nd {
+  background: linear-gradient(180deg, #d4af37 0%, #a8841e 100%);
+  color: #1a1410;
+  box-shadow:
+    0 2px 0 #6b540f,
+    0 3px 5px rgba(0,0,0,0.45),
+    inset 0 1px 0 rgba(255,255,255,0.3);
+}
+.key-2nd .primary { color: #1a1410; font-weight: 800; }
+.key-2nd.active {
+  background: linear-gradient(180deg, #f3cf57 0%, #d4af37 100%);
+  box-shadow:
+    0 0 0 #6b540f,
+    0 0 18px rgba(212, 175, 55, 0.6),
+    inset 0 1px 0 rgba(255,255,255,0.4);
+  transform: translateY(1px);
+}
+
+.key-eq {
+  background: linear-gradient(180deg, #2a2f37 0%, #1c2026 100%);
+}
+.key-eq .primary { font-size: clamp(18px, 4vw, 28px); }
+
+.key.tall {
+  grid-row: span 2;
+}
+
+.key-fn {
+  background: linear-gradient(180deg, #2e333b 0%, #21252b 100%);
+}
+
+.key-op {
+  background: linear-gradient(180deg, #353b44 0%, #252a31 100%);
+}
+
+.key-mem, .key-clr {
+  background: linear-gradient(180deg, #2e333b 0%, #21252b 100%);
+}
+
+/* Press feedback flash */
+@keyframes flash {
+  0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+  100% { box-shadow: 0 0 0 12px rgba(212, 175, 55, 0); }
+}
+
+/* Hidden helper */
+.hidden { display: none !important; }
+
+.overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 50;
+}
+
+/* === Landscape & small height adjustments === */
+@media (max-height: 600px) {
+  #app { grid-template-rows: minmax(90px, 18vh) 1fr; }
+  .main-display { font-size: clamp(22px, 7vw, 40px); }
+}
+
+/* === Tablet / large screens === */
+@media (min-width: 600px) and (orientation: portrait) {
+  #app { max-width: 520px; margin: 0 auto; }
+}
+
+@media (orientation: landscape) and (min-width: 800px) {
+  #app {
+    max-width: 720px;
+    margin: 0 auto;
+    grid-template-rows: minmax(120px, 22vh) 1fr;
+  }
+}
+
+/* Subtle decorative top accent */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d4af37, transparent);
+  z-index: 100;
+  opacity: 0.5;
+}

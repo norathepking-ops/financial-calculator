@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#0d1117" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Financial Calculator" />
+<title>Financial Calculator</title>
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" type="image/png" href="icon-192.png" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div id="app">
+  <!-- Display -->
+  <div class="display" id="display">
+    <div class="display-top">
+      <div class="indicators">
+        <span class="ind" id="ind-2nd">2ND</span>
+        <span class="ind" id="ind-inv">INV</span>
+        <span class="ind" id="ind-hyp">HYP</span>
+        <span class="ind" id="ind-bgn">BGN</span>
+        <span class="ind" id="ind-rad">RAD</span>
+        <span class="ind" id="ind-worksheet" data-role="worksheet"></span>
+      </div>
+      <div class="mode-label" id="mode-label"></div>
+    </div>
+    <div class="worksheet-line" id="worksheet-line"></div>
+    <div class="main-display" id="main-display">0.</div>
+    <div class="hint-line" id="hint-line">Press a key to begin</div>
+  </div>
+
+  <!-- Keypad -->
+  <div class="keypad">
+
+    <!-- Row 1: CPT ENTER UP DOWN MENU -->
+    <button class="key key-fn" data-key="CPT" data-second="QUIT">
+      <span class="second">QUIT</span><span class="primary">CPT</span>
+    </button>
+    <button class="key key-fn" data-key="ENTER" data-second="SET">
+      <span class="second">SET</span><span class="primary">ENTER</span>
+    </button>
+    <button class="key key-fn" data-key="UP" data-second="DEL">
+      <span class="second">DEL</span><span class="primary">↑</span>
+    </button>
+    <button class="key key-fn" data-key="DOWN" data-second="INS">
+      <span class="second">INS</span><span class="primary">↓</span>
+    </button>
+    <button class="key key-fn" data-key="MENU">
+      <span class="second">&nbsp;</span><span class="primary">≡</span>
+    </button>
+
+    <!-- Row 2: 2ND CF NPV IRR ARROW -->
+    <button class="key key-2nd" data-key="2ND">
+      <span class="second">&nbsp;</span><span class="primary">2ND</span>
+    </button>
+    <button class="key key-fn" data-key="CF">
+      <span class="second">&nbsp;</span><span class="primary">CF</span>
+    </button>
+    <button class="key key-fn" data-key="NPV">
+      <span class="second">&nbsp;</span><span class="primary">NPV</span>
+    </button>
+    <button class="key key-fn" data-key="IRR">
+      <span class="second">&nbsp;</span><span class="primary">IRR</span>
+    </button>
+    <button class="key key-fn" data-key="NEXT">
+      <span class="second">&nbsp;</span><span class="primary">→</span>
+    </button>
+
+    <!-- Row 3: N I/Y PV PMT FV -->
+    <button class="key key-tvm" data-key="N" data-second="xPY">
+      <span class="second">xP/Y</span><span class="primary">N</span>
+    </button>
+    <button class="key key-tvm" data-key="IY" data-second="PY">
+      <span class="second">P/Y</span><span class="primary">I/Y</span>
+    </button>
+    <button class="key key-tvm" data-key="PV" data-second="AMORT">
+      <span class="second">AMORT</span><span class="primary">PV</span>
+    </button>
+    <button class="key key-tvm" data-key="PMT" data-second="BGN">
+      <span class="second">BGN</span><span class="primary">PMT</span>
+    </button>
+    <button class="key key-tvm" data-key="FV" data-second="CLRTVM">
+      <span class="second">CLR TVM</span><span class="primary">FV</span>
+    </button>
+
+    <!-- Row 4: % SQRT X^2 1/X DIV -->
+    <button class="key key-op" data-key="PCT" data-second="K">
+      <span class="second">K</span><span class="primary">%</span>
+    </button>
+    <button class="key key-op" data-key="SQRT">
+      <span class="second">&nbsp;</span><span class="primary">√x</span>
+    </button>
+    <button class="key key-op" data-key="SQR">
+      <span class="second">&nbsp;</span><span class="primary">x²</span>
+    </button>
+    <button class="key key-op" data-key="RECIP">
+      <span class="second">&nbsp;</span><span class="primary">1/x</span>
+    </button>
+    <button class="key key-op" data-key="DIV" data-second="RAND">
+      <span class="second">RAND</span><span class="primary">÷</span>
+    </button>
+
+    <!-- Row 5: INV ( ) Y^X X -->
+    <button class="key key-op" data-key="INV" data-second="HYP">
+      <span class="second">HYP</span><span class="primary">INV</span>
+    </button>
+    <button class="key key-op" data-key="LP" data-second="SIN">
+      <span class="second">SIN</span><span class="primary">(</span>
+    </button>
+    <button class="key key-op" data-key="RP" data-second="COS">
+      <span class="second">COS</span><span class="primary">)</span>
+    </button>
+    <button class="key key-op" data-key="YX" data-second="TAN">
+      <span class="second">TAN</span><span class="primary">y<sup>x</sup></span>
+    </button>
+    <button class="key key-op" data-key="MUL" data-second="FACT">
+      <span class="second">x!</span><span class="primary">×</span>
+    </button>
+
+    <!-- Row 6: LN 7 8 9 MINUS -->
+    <button class="key key-op" data-key="LN" data-second="EX">
+      <span class="second">e<sup>x</sup></span><span class="primary">LN</span>
+    </button>
+    <button class="key key-num" data-key="7" data-second="DATA">
+      <span class="second">DATA</span><span class="primary">7</span>
+    </button>
+    <button class="key key-num" data-key="8" data-second="STAT">
+      <span class="second">STAT</span><span class="primary">8</span>
+    </button>
+    <button class="key key-num" data-key="9" data-second="BOND">
+      <span class="second">BOND</span><span class="primary">9</span>
+    </button>
+    <button class="key key-op" data-key="SUB" data-second="NPR">
+      <span class="second">nPr</span><span class="primary">−</span>
+    </button>
+
+    <!-- Row 7: STO 4 5 6 PLUS -->
+    <button class="key key-mem" data-key="STO" data-second="ROUND">
+      <span class="second">ROUND</span><span class="primary">STO</span>
+    </button>
+    <button class="key key-num" data-key="4" data-second="DEPR">
+      <span class="second">DEPR</span><span class="primary">4</span>
+    </button>
+    <button class="key key-num" data-key="5" data-second="DPCT">
+      <span class="second">Δ%</span><span class="primary">5</span>
+    </button>
+    <button class="key key-num" data-key="6" data-second="BRKEVN">
+      <span class="second">BRKEVN</span><span class="primary">6</span>
+    </button>
+    <button class="key key-op" data-key="ADD" data-second="NCR">
+      <span class="second">nCr</span><span class="primary">+</span>
+    </button>
+
+    <!-- Row 8: RCL 1 2 3 EQUALS (tall) -->
+    <button class="key key-mem" data-key="RCL">
+      <span class="second">&nbsp;</span><span class="primary">RCL</span>
+    </button>
+    <button class="key key-num" data-key="1" data-second="DATE">
+      <span class="second">DATE</span><span class="primary">1</span>
+    </button>
+    <button class="key key-num" data-key="2" data-second="ICONV">
+      <span class="second">ICONV</span><span class="primary">2</span>
+    </button>
+    <button class="key key-num" data-key="3" data-second="PROFIT">
+      <span class="second">PROFIT</span><span class="primary">3</span>
+    </button>
+    <button class="key key-eq tall" data-key="EQ" data-second="ANS" rowspan="2">
+      <span class="second">ANS</span><span class="primary">=</span>
+    </button>
+
+    <!-- Row 9: CE|C 0 . +/- (= already placed above) -->
+    <button class="key key-clr" data-key="CE" data-second="CLRWORK">
+      <span class="second">CLR WORK</span><span class="primary">CE|C</span>
+    </button>
+    <button class="key key-num" data-key="0" data-second="MEM">
+      <span class="second">MEM</span><span class="primary">0</span>
+    </button>
+    <button class="key key-num" data-key="DOT" data-second="FORMAT">
+      <span class="second">FORMAT</span><span class="primary">.</span>
+    </button>
+    <button class="key key-op" data-key="SIGN" data-second="RESET">
+      <span class="second">RESET</span><span class="primary">+/−</span>
+    </button>
+
+  </div>
+</div>
+
+<!-- Worksheet modal (for input prompts like ENTER values) -->
+<div class="overlay hidden" id="overlay"></div>
+
+<script src="app.js"></script>
+<script>
+// Register service worker for PWA / offline use
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
